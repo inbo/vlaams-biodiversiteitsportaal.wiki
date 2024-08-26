@@ -10,21 +10,21 @@ Depending on the modules you configured these are the main urls for that modules
 | Biocache (occurrences): https://biocache.biodiversiteitsportaal.dev.svdev.be              |  *??*  *pipelines?* *acces denied* |
 | Biocache administration: https://biocache.biodiversiteitsportaal.dev.svdev.be/admin       |  *??*  *pipelines?* *acces denied* |
 | Biocache webservice: https://biocache-ws.biodiversiteitsportaal.dev.svdev.be              |  *??*  *pipelines?* *acces denied* |
-Species: https://species.biodiversiteitsportaal.dev.svdev.be
-Species webservice: https://species-ws.biodiversiteitsportaal.dev.svdev.be
-Species webservice administration: https://species-ws.biodiversiteitsportaal.dev.svdev.be/admin
-SOLR non-public web interface: http://index.l-a.site:8983 See [solr admin interface](https://github.com/AtlasOfLivingAustralia/documentation/wiki/Secure-your-LA-infrastructure#protect-you-solr-admin-interface) to tips to access this.
-CAS Auth system: https://auth.biodiversiteitsportaal.dev.svdev.be/cas                               *acces denied*         **deprecated**
-User details: https://auth.biodiversiteitsportaal.dev.svdev.be/userdetails                   *active*
-User details administration: https://auth.biodiversiteitsportaal.dev.svdev.be/userdetails/admin
-Apikey management: https://auth.biodiversiteitsportaal.dev.svdev.be/apikey/
-CAS management administration: https://auth.biodiversiteitsportaal.dev.svdev.be/cas-management/
-Logger: https://logger.biodiversiteitsportaal.dev.svdev.be/
-Logger administration: https://logger.l-a.site/admin
-Species list: https://lists.biodiversiteitsportaal.dev.svdev.be
-Species list administration: https://lists.biodiversiteitsportaal.dev.svdev.be/admin
-Regions: https://regions.biodiversiteitsportaal.dev.svdev.be
-Regions administration: https://regions.biodiversiteitsportaal.dev.svdev.be/alaAdmin
-Spatial: https://spatial.biodiversiteitsportaal.dev.svdev.be
-Spatial Webservice: https://spatial.biodiversiteitsportaal.dev.svdev.be/ws
-Spatial Geoserver: https://spatial.biodiversiteitsportaal.dev.svdev.be/geoserver/
+| Species: https://species.biodiversiteitsportaal.dev.svdev.be
+| Species webservice: https://species-ws.biodiversiteitsportaal.dev.svdev.be
+| Species webservice administration: https://species-ws.biodiversiteitsportaal.dev.svdev.be/admin
+| SOLR non-public web interface: http://index.l-a.site:8983 See [solr admin interface](https://github.com/AtlasOfLivingAustralia/documentation/wiki/Secure-your-LA-infrastructure#protect-you-solr-admin-interface) to tips to access this.
+|CAS Auth system: https://auth.biodiversiteitsportaal.dev.svdev.be/cas                               *acces denied*         **deprecated**
+|User details: https://auth.biodiversiteitsportaal.dev.svdev.be/userdetails                   *active*
+|User details administration: https://auth.biodiversiteitsportaal.dev.svdev.be/userdetails/admin
+|Apikey management: https://auth.biodiversiteitsportaal.dev.svdev.be/apikey/
+|CAS management administration: https://auth.biodiversiteitsportaal.dev.svdev.be/cas-management/
+|Logger: https://logger.biodiversiteitsportaal.dev.svdev.be/
+|Logger administration: https://logger.l-a.site/admin
+|Species list: https://lists.biodiversiteitsportaal.dev.svdev.be
+|Species list administration: https://lists.biodiversiteitsportaal.dev.svdev.be/admin
+|Regions: https://regions.biodiversiteitsportaal.dev.svdev.be
+|Regions administration: https://regions.biodiversiteitsportaal.dev.svdev.be/alaAdmin
+|Spatial: https://spatial.biodiversiteitsportaal.dev.svdev.be
+|Spatial Webservice: https://spatial.biodiversiteitsportaal.dev.svdev.be/ws
+|Spatial Geoserver: https://spatial.biodiversiteitsportaal.dev.svdev.be/geoserver/
