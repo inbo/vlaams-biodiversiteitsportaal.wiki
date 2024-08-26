@@ -3,7 +3,8 @@ Welcome to the vlaams-biodiversiteitsportaal wiki!
 Urls of VBP *Vlaams Biodiversiteitsportaal* - Flemish ALA portal
 
 Depending on the modules you configured these are the main urls for that modules:
-
+| Module |  |
+| -------- | ------- |
 | Collections: https://collections.biodiversiteitsportaal.dev.svdev.be/                     |  *active* |
 | Collections administration: https://collections.biodiversiteitsportaal.dev.svdev.be/admin |  *active* |
 | Biocache (occurrences): https://biocache.biodiversiteitsportaal.dev.svdev.be              |  *??*  *pipelines?* *acces denied* |
