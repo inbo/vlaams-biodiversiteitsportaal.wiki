@@ -28,6 +28,6 @@ Depending on the modules you configured these are the main urls for that modules
 |Spatial: https://spatial.biodiversiteitsportaal.dev.svdev.be | *active* |
 |Spatial Webservice: https://spatial.biodiversiteitsportaal.dev.svdev.be/ws | *active* |
 |Spatial Geoserver: https://spatial.biodiversiteitsportaal.dev.svdev.be/geoserver/ | *active* |
-|Images: | https://images.biodiversiteitsportaal.dev.svdev.be/                     | *active* |
-|Your area: | https://records.biodiversiteitsportaal.dev.svdev.be/explore/your-area    | *active*|
-| records:  | https://records.biodiversiteitsportaal.dev.svdev.be/#tab_simpleSearch    | *active*|
+|Images: https://images.biodiversiteitsportaal.dev.svdev.be/                     | *active* |
+|Your area: https://records.biodiversiteitsportaal.dev.svdev.be/explore/your-area    | *active*|
+|Records: https://records.biodiversiteitsportaal.dev.svdev.be/#tab_simpleSearch    | *active*|
