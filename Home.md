@@ -13,8 +13,8 @@ Depending on the modules you configured these are the main urls for that modules
 | Species: https://species.biodiversiteitsportaal.dev.svdev.be                              | *active* |
 | Species webservice: https://species-ws.biodiversiteitsportaal.dev.svdev.be                | *active* |
 | Species webservice administration: https://species-ws.biodiversiteitsportaal.dev.svdev.be/admin   | *active* |
-| SOLR non-public web interface: http://index.l-a.site:8983 See [solr admin interface]               | *active* |
- (https://github.com/AtlasOfLivingAustralia/documentation/wiki/Secure-your-LA-infrastructure#protect-you-solr-admin-interface) to tips to access this.
+| SOLR non-public web interface: http://index.biodiversiteitsportaal.dev.svdev.be:8983 See [solr admin interface]    (https://github.com/AtlasOfLivingAustralia/documentation/wiki/Secure-your-LA-infrastructure#protect-you-solr-admin-interface) to tips to access this.           | *active* |
+ 
 |CAS Auth system: https://auth.biodiversiteitsportaal.dev.svdev.be/cas                       |*acces denied*   **deprecated** |
 |User details: https://auth.biodiversiteitsportaal.dev.svdev.be/userdetails                  | *active* |
 |User details administration: https://auth.biodiversiteitsportaal.dev.svdev.be/userdetails/admin | *active* |
