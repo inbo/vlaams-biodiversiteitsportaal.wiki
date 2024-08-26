@@ -4,11 +4,11 @@ Urls of VBP *Vlaams Biodiversiteitsportaal* - Flemish ALA portal
 
 Depending on the modules you configured these are the main urls for that modules:
 
-Collections: https://collections.biodiversiteitsportaal.dev.svdev.be/  *active*
-Collections administration: https://collections.biodiversiteitsportaal.dev.svdev.be/admin |  *active* |
-Biocache (occurrences): https://biocache.biodiversiteitsportaal.dev.svdev.be              |  *??*  *pipelines?* *acces denied* |
-Biocache administration: https://biocache.biodiversiteitsportaal.dev.svdev.be/admin       |  *??*  *pipelines?* *acces denied* |
-Biocache webservice: https://biocache-ws.biodiversiteitsportaal.dev.svdev.be              |  *??*  *pipelines?* *acces denied* |
+| Collections: https://collections.biodiversiteitsportaal.dev.svdev.be/                     |  *active* |
+| Collections administration: https://collections.biodiversiteitsportaal.dev.svdev.be/admin |  *active* |
+| Biocache (occurrences): https://biocache.biodiversiteitsportaal.dev.svdev.be              |  *??*  *pipelines?* *acces denied* |
+| Biocache administration: https://biocache.biodiversiteitsportaal.dev.svdev.be/admin       |  *??*  *pipelines?* *acces denied* |
+| Biocache webservice: https://biocache-ws.biodiversiteitsportaal.dev.svdev.be              |  *??*  *pipelines?* *acces denied* |
 Species: https://species.biodiversiteitsportaal.dev.svdev.be
 Species webservice: https://species-ws.biodiversiteitsportaal.dev.svdev.be
 Species webservice administration: https://species-ws.biodiversiteitsportaal.dev.svdev.be/admin
