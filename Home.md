@@ -18,10 +18,10 @@ Depending on the modules you configured these are the main urls for that modules
 |User details: https://auth.biodiversiteitsportaal.dev.svdev.be/userdetails                  | *active* |
 |User details administration: https://auth.biodiversiteitsportaal.dev.svdev.be/userdetails/admin | *active* |
 |Apikey management: https://auth.biodiversiteitsportaal.dev.svdev.be/apikey/ | *active* |
-|CAS management administration: https://auth.biodiversiteitsportaal.dev.svdev.be/cas-management/ | *active* |
+|CAS management administration: https://auth.biodiversiteitsportaal.dev.svdev.be/cas-management/ | *acces denied* |
 |Logger: https://logger.biodiversiteitsportaal.dev.svdev.be/ | *active* |
-|Logger administration: https://logger.l-a.site/admin | *active* |
-|Species list: https://lists.biodiversiteitsportaal.dev.svdev.be | *active* |
+|Logger administration: https://logger.biodiversiteitsportaal.dev.svdev.be/admin | *acces denied*  *auth issue* |
+|Species list: https://lists.biodiversiteitsportaal.dev.svdev.be | *active* *auth issue* |
 |Species list administration: https://lists.biodiversiteitsportaal.dev.svdev.be/admin | *active* |
 |Regions: https://regions.biodiversiteitsportaal.dev.svdev.be | *active* |
 |Regions administration: https://regions.biodiversiteitsportaal.dev.svdev.be/alaAdmin | *active* |
