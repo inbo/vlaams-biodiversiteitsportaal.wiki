@@ -1,6 +1,5 @@
-# Setting up a new environment
 
-Manual steps required:
+## Manual steps required
 - TF apply
 - Create solr collections and aliases:
   - required aliases: biocache, bie, bie-offline

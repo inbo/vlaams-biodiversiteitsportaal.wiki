@@ -1,5 +1,3 @@
-# Sensitive-data
-
 A running WiP doc to note down some of the ideas regarding sensitive data in the portal
 
 ## Examples of other people doing this with solr data

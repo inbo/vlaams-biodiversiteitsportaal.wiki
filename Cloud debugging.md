@@ -1,5 +1,3 @@
-# Cloud Debugging
-
 ## Logs
 A grafana instance is running at [monitoring.biodiversiteitsportaal.dev.svdev.be](https://monitoring.biodiversiteitsportaal.dev.svdev.be/).
 It allows you to look at the logs for the platform services, as well as the pipeline batch and EMR processing.

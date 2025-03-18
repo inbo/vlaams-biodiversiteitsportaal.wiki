@@ -1,4 +1,3 @@
-# Running locally
 To run the portal locally, you can use the docker-compose file in the [/docker folder](/docker).
 
 However, a few additional manual steps are required.
@@ -67,14 +66,7 @@ docker-compose -f docker/docker-compose.yaml up
 
 ## Data
 The portal uses local databases, all initialized correctly, but entirely empty.
-[We are still working on a way to provide a local database with some test data.](https://github.com/inbo/vlaams-biodiversiteitsportaal/issues/53)
-
-Alternatively, you can use port-forwarding to use remote databases.
-Especially for solr, this can be useful, as it can take a long time to index all the data.  
-Simply comment out the solr docker instances and start a port-forwarding process:
-```commandline
-ssh ubuntu@<ip of bastion server> -N -L 0.0.0.0:8983:solr.biodiversiteitsportaal.dev.internal:8983
-```
+Please refer to the [local data import documentation](Local%20data%20import.md) for more information on how to import the data from the cloud environments.
 
 ## Authentication
 We use mock-oauth2 to simulate an openid-connect service.  

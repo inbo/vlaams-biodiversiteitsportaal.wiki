@@ -1,5 +1,3 @@
-# Translations
-
 [Translation are managed through the crowdin platform](https://crowdin.com/project/ala-i18n).  
 If you would like to contribute, please visit the crowdin project page using the link above  
 and request to join the translation team for your language.

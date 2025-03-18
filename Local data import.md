@@ -1,10 +1,12 @@
-# VBP data import cloud > local 
+# Port-forwarding
+You can use port-forwarding to use remote databases.
+Especially for solr, this can be useful, as it can take a long time to index all the data.  
 
-The instruction is only for RDS databases: Postgis, Mysql. To use Solr locally, look up solr - port forwarding in our readmes
-
-## Prerequisites
-
-Locally: AWS CLI, Postgres client, Mysql client
+Simply use the port-forwarding script included in this repo:
+```commandline
+# Solr example
+scripts/port-forward.sh solr.vbp.internal 8983 8983
+```
 
 # Postgres
 

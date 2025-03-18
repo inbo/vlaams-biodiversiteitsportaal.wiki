@@ -1,6 +1,3 @@
-# Data Pipeline
-To add data to the platform, it requires processing first.
-
 ##  Code
 The actual logic for processing the data is maintained in the [gbif-pipelines project](https://github.com/gbif/pipelines/tree/dev/livingatlas)
 
