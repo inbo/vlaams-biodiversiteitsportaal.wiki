@@ -19,7 +19,7 @@ During the data processing, a combination of species. data-resources and locatio
 The pipeline will then either generalize or remove the high-resolution data.
 
 The high resolution data is still retained in separate fields on the same occurrence records in the solr db.
-But, it is not generally shown, nor used in any of the queries or facets available to the user.
+But, it is not generally shown, nor used in any of the queries or facets available to the user.  
 The sensitive data is only made available when viewing individual occurrences, or when downloading the data as dwc
 archive.
 
@@ -49,11 +49,10 @@ one containing sensitive data and one containing non-sensitive data.
 The biocache-service with sensitive data would simply require an additional role,  
 which is easy to do with the current config.
 
-Data ingestion could run as normal without any changes to ingest all normal data.
-But would duplicate it in a second collection
-For the sensitive data, we would simply run the pipelines using different configurations, making sure one collection
-receives the generalised data and the other one retains the high-resolution data.
-Possibly we could accomplish something without duplicating the normal / non-sensitive data by using collection aliases,
+Data ingestion would run as normal without any changes, but would replicate it in a second collection
+For the sensitive data, we would additionally run the pipelines using different configurations,   
+making sure one collection only receives the generalised data and the other one retains the high-resolution data.  
+Possibly we could accomplish the same without duplicating the normal / non-sensitive data by using collection aliases,  
 but I am not sure how that would work in practice.
 
 Next we would modify the biocache-service to select the correct collection based on the user role.
@@ -69,7 +68,7 @@ As a possible alternative to the above approach, we could simply have separate s
 But without providing copies of the non-sensitive data.
 
 That way we avoid duplication, but it makes it impossible to query across sensitive and non-sensitive data at the same
-time.
+time.  
 We would therefor have to provide some custom front-end tooling to allow users to select which collection they want to
 query.
 
@@ -80,12 +79,11 @@ query.
 
 ### Add allowed roles to the Solr index
 
-We can also add the different roles, allowed to see a record, to the occurrence data stored inside solr.
+We can also add the different roles, allowed to see a record, to the occurrence data stored inside solr.  
 That way, we can always use the correct version of the data, given a certain user's role.
 
-This works by always adding a fq to all queries, and relies on some three-valued logic to select the right versions.
+This works by always adding a fq to all queries, and relies on some three-valued logic to select the right versions.  
 The fq looks like this:
-
 ```
 *:* NOT dynamicProperties_rbac:*)
   OR (dynamicProperties_rbac:true AND dynamicProperties_rbac_allowed:(<user_roles>)) 
@@ -95,7 +93,7 @@ The fq looks like this:
 The <user_roles> would be replaced by the roles of the current user, concatenated using an OR operator.
 
 We would have to pre-process the sensitive data archives to duplicate them and provided the necessary additional
-properties.
+properties.  
 But no changes are needed to the pipeline code, thanks to the use of `dynamicProperties_*` fields.
 
 | Pro :+1:                                                                                               | Con :-1:                                                                                                                                                            |
@@ -108,17 +106,16 @@ But no changes are needed to the pipeline code, thanks to the use of `dynamicPro
 #### More flexible sensitveFq type queries
 
 Maybe instead of roles, the senstiveFq approach with very dynamic queries, could also be made to work using the
-three-value logic.
+three-value logic.  
 It would probably be less performant, but could avoid re-indexing when mapping records to roles and allow for much more
-complicated rules.
+complicated rules.  
 For role-based access we could still use this senstiveFq, but simply use the dynamicProperties_rbac_allowed as de
-sensitiveFq.
-Making the role based approach a special case of the more generic sensitiveFq approach.
+sensitiveFq.  
+Making the role based approach a special case of the more generic sensitiveFq approach.  
 The main difference in this approach is we duplicate the records in the solr index, so all the filtering happens by
 solr, using a single query.
 
 Something like this:
-
 ```
 *:* NOT dynamicProperties_sensitive:*)
   OR (dynamicProperties_sensitive:true AND fq) 
