@@ -38,7 +38,7 @@ a second query without the fq is performed to fetch the generalised data.
 
 | Pro :+1:                                                                                              | Con :-1:                                                                                                                                                                                                                                                                                                    |
 |-------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Already developed and in use                                                                          | Performance? Amount of queries doubles for people with sensitive data roles.                                                                                                                                                                                                                                |
+| Already developed and in use                                                                          | Performance? Amount of queries doubles for people with sensitive data roles. (if they don't have access to that particular entry)                                                                                                                                                                           |
 | Not much duplication of data                                                                          | Only works for viewing individual occurrences and downloads. I do not think there is a way for this method to work with normal querying functionality without breaking sorting / pagination / etc. Typically, these things require a single query, so the DB can make sure those things are done correctly. |
 | High flexibility in specifying user permissions, you can make the sensitiveFq as complex as you want. | Existing sensitive data generalization does not support things all records in a data-resource, or custom grids (UTM, etc.)                                                                                                                                                                                  |
 
@@ -77,6 +77,19 @@ query.
 | No more expensive duplication                    | Cannot query across sensitive and non-sensitive data at the same time |
 | Can have multiple different sets of data / roles |                                                                       |
 
+### Store high-resolution data in separate fields (France??)
+
+A bit similar like the existing sensitive data approach, but instead you could have many different fields for different
+roles, locations, etc.
+So the normal data would be generalized, but the high-resolution data would be retained in separate fields.
+The queries would then be modified to use the correct fields based on the user role.
+This modification could be performed automatically, or when a user manually chooses it.
+
+| Pro :+1:                                         | Con :-1:                                                                      |
+|--------------------------------------------------|-------------------------------------------------------------------------------|
+| No expensive duplication                         | Cannot query across sensitive and non-sensitive data at the same time         |
+| Can have multiple different sets of data / roles | Potentially complicated logic to modify all queries to use the correct fields |
+
 ### Add allowed roles to the Solr index
 
 We can also add the different roles, allowed to see a record, to the occurrence data stored inside solr.  
@@ -84,6 +97,7 @@ That way, we can always use the correct version of the data, given a certain use
 
 This works by always adding a fq to all queries, and relies on some three-valued logic to select the right versions.  
 The fq looks like this:
+
 ```
 *:* NOT dynamicProperties_rbac:*)
   OR (dynamicProperties_rbac:true AND dynamicProperties_rbac_allowed:(<user_roles>)) 
@@ -118,6 +132,7 @@ The main difference in this approach is we duplicate the records in the solr ind
 solr, using a single query.
 
 Something like this:
+
 ```
 *:* NOT dynamicProperties_sensitive:*)
   OR (dynamicProperties_sensitive:true AND fq) 
@@ -126,8 +141,8 @@ Something like this:
 
 Pro-Con would be the same as above, except for the re-indexing and the scaling with many user roles.
 
-
 ## Conclusion
+
 I think the best approach would be to use the three-value logic with the dynamicProperties_* fields.  
 It should provide us with the most flexibility and the least amount of duplication.  
 The only *possible* downsides are the performance and some changes to dedpuplication code in the pipeline.   
