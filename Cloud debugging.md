@@ -1,5 +1,5 @@
 ## Logs
-A grafana instance is running at [monitoring.biodiversiteitsportaal.dev.svdev.be](https://monitoring.biodiversiteitsportaal.dev.svdev.be/).
+A grafana instance is running at [monitoring.natuurdata.dev.inbo.be](https://monitoring.natuurdata.dev.inbo.be/).
 It allows you to look at the logs for the platform services, as well as the pipeline batch and EMR processing.
 In order to have access, you need to login using your atlas user and have the _ADMIN_ role.
 
