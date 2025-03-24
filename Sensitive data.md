@@ -113,6 +113,8 @@ The <user_roles> would be replaced by the roles of the current user, concatenate
 We would have to pre-process the sensitive data archives to duplicate them and provided the necessary additional
 properties.  
 But no changes are needed to the pipeline code, thanks to the use of `dynamicProperties_*` fields.
+So for every sensitive dataset we would need to provide 1 generalized and 1 high-resolution version, with the additional dynamic properties, and the same occurrenceIds.
+Or provide a single data resource with both versions of the data, but with different occurrenceIds (e.g. adding a `:GENERALIZED` suffix).
 
 | Pro :+1:                                                                                               | Con :-1:                                                                                                                                                            |
 |--------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
