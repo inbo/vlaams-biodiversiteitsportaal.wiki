@@ -6,6 +6,10 @@ Therefor, in order for us to still make use of their data, we need to provide a 
 resolution to authorised users.  
 The general public should only be able to see the data in low resolution.
 
+An important part to note, is that it is important users can use the portal to really work with the high-resolution data.
+They already have ways of downloading the data locally.  
+An important reason for having a portal ourselves is to allow employees and other government agents to use biodiversity data without the need to do their own data wrangling / processing.
+
 ## Examples of user permission on solr data
 
 https://doc.sitecore.com/xp/en/developers/latest/sitecore-experience-manager/use-permissions-for-search.html#use-permissions-when-you-search-from-the-api
