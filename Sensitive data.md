@@ -1,75 +1,123 @@
-A running WiP doc to note down some of the ideas regarding sensitive data in the portal
+## Context
 
-## Examples of other people doing this with solr data
+One of the main biodiversity data-providers for the Flemish Government does not want their data to become publicly
+available in the highest resolution.
+Therefor, in order for us to still make use of their data, we need to provide a way to only show the data in high
+resolution to authorised users.
+The general public should only be able to see the data in low resolution.
+
+## Examples of user permission on solr data
+
 https://doc.sitecore.com/xp/en/developers/latest/sitecore-experience-manager/use-permissions-for-search.html#use-permissions-when-you-search-from-the-api
 
 ## Approaches
-### Duplicate Solr collections
 
-Simply run two instances of the solr collection, one for sensitive data and one for non-sensitive data.  
-The biocache-service with sensitive data would simply required an additional role, which is easy to do with the current config.
+### Existing support (Australia and UK)
 
-Data ingestion could run as normal without any changes to ingest all data including sensitive data into the sensitive collection.
-Next we would simply duplicate the data from the sensitive collection to the non-sensitive collection, but with the sensitive fields removed or changed.
+The living atlas already has some support for sensitive data.
+During the data processing, a combination of species. data-resources and locations can be marked as sensitive.
+The pipeline will then either generalize or remote the high-resolution data.
 
-The biocache-service would then simply be configured to select the correct solr-index based on the role of the current user.
+The high resolution data is still retained in separate fields on the same occurrence records in the solr db.but it is
+not generally shown.
+But, it is not generally shown, nor used in any of the queries or facets available to the user.
 
-Pros:`
-- Minimal changes to the current code, only biocache-service needs to be modified and some post-processing to duplicate the Solr collections is needed.
-- Queries work on both sensitive and non-sensitive data, no need for the user to explicitly choose which.
+The sensitive data is only made available when viewing individual occurrences, or when downloading the data as dwc
+archive.
 
-Cons:
-- Duplicate Solr indexes can be very expensive in terms of storage.
-- Access control is very coarse grained, either all or nothing.
+Technically this works, by association certain roles with a _"sensitiveFq"_, e.g.:
 
+```
+sensitive:"generalised" AND (cl927:"Australian Captial Territory" OR cl927:"Jervis Bay Territory") AND -(dataResourceUid:dr359 OR dataResourceUid:dr571 OR dataResourceUid:dr570")
+```
 
-### Modify the sensitive-data-service
+When downloading data, this sensitiveFq is used to split the single query into two.
+One containing the sensitive data, and the other one without the non-sensitive data.
+The results are then merged together.
 
-Use the pipeline as is, but modify the sensitive data service to also retain the original high resolution sensitive data so it can be used in queries.
+When viewing individual occurrences, the sensitiveFq is used to perform a first query and only if this is empty, a
+second query without the fq is performed to fetch the generalised data.
 
+| Pro                                                                                                   | Con                                                                                                                                                                                                                                                                                                         |
+|-------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Already developed and in use                                                                          | Performance? Amount of queries doubles for people with sensitive data roles.                                                                                                                                                                                                                                |
+| Not much duplication of data                                                                          | Only works for viewing individual occurrences and downloads. I do not think there is a way for this method to work with normal querying functionality without breaking sorting / pagination / etc. Typically, these things require a single query, so the DB can make sure those things are done correctly. |
+| High flexibility in specifying user permissions, you can make the sensitiveFq as complex as you want. | Existing sensitive data generalization does not support things all records in a data-resource, or custom grids (UTM, etc.)                                                                                                                                                                                  |
 
-#### How to query the data?
-##### 1. Switch using a button
+### Separate Solr collections
 
-User clicks a button, switches to querying sensitive data. Queries are modified to run on different fields?
+We could simply have two instances of the solr collection, one containing sensitive data and one containing
+non-sensitive data.  
+The biocache-service with sensitive data would simply require an additional role, which is easy to do with the current
+config.
 
-But that means we cannot query both sensitive and non-sensitive data at the same time.
+Data ingestion could run as normal without any changes to ingest all normal data.
+But would duplicate it in a second collection
+For the sensitive data, we would simply run the pipelines using different configurations, making sure one collection
+receives the generalised data and the other one retains the high-resolution data.
+Possibly we could accomplish something without duplicating the normal / non-sensitive data by using collection aliases,
+but I am not sure how that would work in practice.
 
-##### 2. Add a field to all records
+Next we would modify the biocache-service to select the correct collection based on the user role.
 
-Maybe we can add a single field to all solr records with a list of roles of the user that is allowed to see the record.
-That way we can have many different roles that are allowed to access different datasets.
+| Pro                                                                                                                                      | Con                                                                                                                                                 |
+|------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
+| Minimal changes to the current code, only biocache-service needs to be modified to select the correct collection based on the user role. | Very coarse grained access control, all or nothing                                                                                                  |
+| All queries throughout the platform will work transparently.                                                                             | Duplicate Solr indexes can be very expensive in terms of storage and time needed for indexing (currently the longes part of the pipeline ~4 hours). |
 
-This field is then used in all queries to filter out records that the user is not allowed to see.
+#### Separate Solr collections without duplication
 
-So for a sensitive record we would have distinct items in the Solr index:  
-So a normal / non-authenticated user includes a facet: `role: unauthenticaed, authenticated, some-other-role`
-An ANB user includes a facet: `role: anb, yet-another-role`
+As a possible alternative to the above approach, we could simply have separate solr collections for the sensitive ddata.
+But without providing copies of the non-sensitive data.
 
-a non-sensitive records would simply include all roles.
-But that does mean a user is only allowed a single role :( 
+That way we avoid duplication, but it makes it impossible to query across sensitive and non-sensitive data at the same
+time.
+We would therefor have to provide some custom front-end tooling to allow users to select which collection they want to
+query.
 
+| Pro                                              | Con                                                                   |
+|--------------------------------------------------|-----------------------------------------------------------------------|
+| No more expensive duplication                    | Cannot query across sensitive and non-sensitive data at the same time |
+| Can have multiple different sets of data / roles |                                                                       |
 
-The same record could then be duplicated in the solr index for the different roles.
+### Add allowed roles to the Solr index
 
+We can also add the different roles, allowed to see a record, to the occurrence data stored inside solr.
+That way, we can always use the correct version of the data, given a certain user's role.
 
-above does not really work.
-But I think we can make it work if we have an access role field that is either:
-- not-existent/empty: all users can always see the record
-- contains a single role that allows to see the record at high-resolution on a record containing duplicate data.
-   a duplicate record is made with low-resolution date, but with that same role negated. (or a separate boolean field sensitive false and the same role in the role field or something)
+This works by always adding a fq to all queries, and relies on some three-valued logic to select the right versions.
+The fq looks like this:
+```
+*:* NOT dynamicProperties_rbac:*)
+  OR (dynamicProperties_rbac:true AND dynamicProperties_rbac_allowed:(<user_roles>)) 
+  OR (dynamicProperties_rbac:false AND !dynamicProperties_rbac_allowed:(<user_roles>))
+```
 
-That way everyone always sees all the data, users can have multiple roles, and no one will see any duplicated.
-But it is important that access to a record is only controlled by a single role.
-  
+The <user_roles> would be replaced by the roles of the current user, concatenated using an OR operator.
 
-Then we can simply filter out records that do not have the current user's role in the access role field.
+We would have to pre-process the sensitive data archives to duplicate them and provided the necessary additional
+properties.
+But no changes are needed to the pipeline code, thanks to the use of `dynamicProperties_*` fields.
 
+| Pro                                                                                                    | Con                                                                                                                                                                 |
+|--------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Queries happen automatically on the correct data, across all services                                  | Performance of adding a fq to all queries?                                                                                                                          |
+| No duplication of all data, only sensitive records                                                     | Sensitive and non-sensitive records have different UUIDs, can be confusing for users (And might cause issues with things like duplicate detection in the pipelines) |
+| Relatively simple change, can even be made configurable and possibly upstreamed, given enough support. | Changes in data <> role links require re-indexing                                                                                                                   |
+| Can differentiate record access based on roles, even down to an individual record.                     | Might not scale well when individual users having a large amount of roles                                                                                           |
 
-### Use custom fields in the dwc archive
+#### More flexible sensitveFq type queries
+Maybe instead of roles, the senstiveFq approach with very dynamic queries, could also be made to work using the three-value logic.
+It would probably be less performant, but could avoid re-indexing when mapping records to roles and allow for much more complicated rules.
+For role-based access we could still use this senstiveFq, but simply use the dynamicProperties_rbac_allowed as de sensitiveFq.
+Making the role based approach a special case of the more generic sensitiveFq approach.
+The main difference in this approach is we duplicate the records in the solr index, so all the filtering happens by solr, using a single query.
 
-This is the French approach.
-Would require preprocessing of the archives before presenting it to the pipeline
-But entails similar issues as the sensitive-data-service approach?
+Something like this:
+```
+*:* NOT dynamicProperties_sensitive:*)
+  OR (dynamicProperties_sensitive:true AND fq) 
+  OR (dynamicProperties_sensitive:false AND !fq)
+```
 
-
+Pro-Con would be the same as above, except for the re-indexing and the scaling with many user roles.

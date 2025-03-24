@@ -37,5 +37,5 @@ Then you can connect to the JVM using port-forwarding on the bastion.
 
 For example to connect to the biocache-service:
 ```commandline
-ssh ubuntu@<bastion ip> -N -L 0.0.0.0:5005:biocache-service.biodiversiteitsportaal.dev.internal:5005
+./scripts/port-forward.sh biocache-service.vbp.internal 5005 5005
 ```
