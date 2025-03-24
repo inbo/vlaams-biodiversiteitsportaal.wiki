@@ -103,6 +103,8 @@ But no changes are needed to the pipeline code, thanks to the use of `dynamicPro
 | Relatively simple change, can even be made configurable and possibly upstreamed, given enough support. | Changes in data <> role links require re-indexing                                                                                                                   |
 | Can differentiate record access based on roles, even down to an individual record.                     | Might not scale well when individual users having a large amount of roles                                                                                           |
 
+Working PoC: https://github.com/StefanVanDyck/biocache-service/tree/poc-rbac
+
 #### More flexible sensitveFq type queries
 
 Maybe instead of roles, the senstiveFq approach with very dynamic queries, could also be made to work using the
@@ -123,3 +125,10 @@ Something like this:
 ```
 
 Pro-Con would be the same as above, except for the re-indexing and the scaling with many user roles.
+
+
+## Conclusion
+I think the best approach would be to use the three-value logic with the dynamicProperties_* fields.  
+It should provide us with the most flexibility and the least amount of duplication.  
+The only *possible* downsides are the performance and some changes to dedpuplication code in the pipeline.   
+But we can only really find out how much an issue they are, once we start implementing it.
