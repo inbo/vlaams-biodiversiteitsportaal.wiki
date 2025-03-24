@@ -24,6 +24,7 @@ The sensitive data is only made available when viewing individual occurrences, o
 archive.
 
 Technically this works, by association certain roles with a _"sensitiveFq"_, e.g.:
+
 ```
 sensitive:"generalised" AND (cl927:"Australian Captial Territory" OR cl927:"Jervis Bay Territory") AND -(dataResourceUid:dr359 OR dataResourceUid:dr571 OR dataResourceUid:dr570")
 ```
@@ -35,7 +36,7 @@ The results are then merged together.
 When viewing individual occurrences, the sensitiveFq is used to perform a first query and only if this is empty,  
 a second query without the fq is performed to fetch the generalised data.
 
-| Pro                                                                                                   | Con                                                                                                                                                                                                                                                                                                         |
+| Pro :+1:                                                                                              | Con :-1:                                                                                                                                                                                                                                                                                                    |
 |-------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Already developed and in use                                                                          | Performance? Amount of queries doubles for people with sensitive data roles.                                                                                                                                                                                                                                |
 | Not much duplication of data                                                                          | Only works for viewing individual occurrences and downloads. I do not think there is a way for this method to work with normal querying functionality without breaking sorting / pagination / etc. Typically, these things require a single query, so the DB can make sure those things are done correctly. |
@@ -57,7 +58,7 @@ but I am not sure how that would work in practice.
 
 Next we would modify the biocache-service to select the correct collection based on the user role.
 
-| Pro                                                                                                                                      | Con                                                                                                                                                 |
+| Pro :+1:                                                                                                                                 | Con :-1:                                                                                                                                            |
 |------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
 | Minimal changes to the current code, only biocache-service needs to be modified to select the correct collection based on the user role. | Very coarse grained access control, all or nothing                                                                                                  |
 | All queries throughout the platform will work transparently.                                                                             | Duplicate Solr indexes can be very expensive in terms of storage and time needed for indexing (currently the longes part of the pipeline ~4 hours). |
@@ -72,7 +73,7 @@ time.
 We would therefor have to provide some custom front-end tooling to allow users to select which collection they want to
 query.
 
-| Pro                                              | Con                                                                   |
+| Pro :+1:                                         | Con :-1:                                                              |
 |--------------------------------------------------|-----------------------------------------------------------------------|
 | No more expensive duplication                    | Cannot query across sensitive and non-sensitive data at the same time |
 | Can have multiple different sets of data / roles |                                                                       |
@@ -84,6 +85,7 @@ That way, we can always use the correct version of the data, given a certain use
 
 This works by always adding a fq to all queries, and relies on some three-valued logic to select the right versions.
 The fq looks like this:
+
 ```
 *:* NOT dynamicProperties_rbac:*)
   OR (dynamicProperties_rbac:true AND dynamicProperties_rbac_allowed:(<user_roles>)) 
@@ -96,7 +98,7 @@ We would have to pre-process the sensitive data archives to duplicate them and p
 properties.
 But no changes are needed to the pipeline code, thanks to the use of `dynamicProperties_*` fields.
 
-| Pro                                                                                                    | Con                                                                                                                                                                 |
+| Pro :+1:                                                                                               | Con :-1:                                                                                                                                                            |
 |--------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Queries happen automatically on the correct data, across all services                                  | Performance of adding a fq to all queries?                                                                                                                          |
 | No duplication of all data, only sensitive records                                                     | Sensitive and non-sensitive records have different UUIDs, can be confusing for users (And might cause issues with things like duplicate detection in the pipelines) |
@@ -104,13 +106,19 @@ But no changes are needed to the pipeline code, thanks to the use of `dynamicPro
 | Can differentiate record access based on roles, even down to an individual record.                     | Might not scale well when individual users having a large amount of roles                                                                                           |
 
 #### More flexible sensitveFq type queries
-Maybe instead of roles, the senstiveFq approach with very dynamic queries, could also be made to work using the three-value logic.
-It would probably be less performant, but could avoid re-indexing when mapping records to roles and allow for much more complicated rules.
-For role-based access we could still use this senstiveFq, but simply use the dynamicProperties_rbac_allowed as de sensitiveFq.
+
+Maybe instead of roles, the senstiveFq approach with very dynamic queries, could also be made to work using the
+three-value logic.
+It would probably be less performant, but could avoid re-indexing when mapping records to roles and allow for much more
+complicated rules.
+For role-based access we could still use this senstiveFq, but simply use the dynamicProperties_rbac_allowed as de
+sensitiveFq.
 Making the role based approach a special case of the more generic sensitiveFq approach.
-The main difference in this approach is we duplicate the records in the solr index, so all the filtering happens by solr, using a single query.
+The main difference in this approach is we duplicate the records in the solr index, so all the filtering happens by
+solr, using a single query.
 
 Something like this:
+
 ```
 *:* NOT dynamicProperties_sensitive:*)
   OR (dynamicProperties_sensitive:true AND fq) 
