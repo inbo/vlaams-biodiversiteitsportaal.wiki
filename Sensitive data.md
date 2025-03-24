@@ -1,9 +1,9 @@
 ## Context
 
 One of the main biodiversity data-providers for the Flemish Government does not want their data to become publicly
-available in the highest resolution.
+available in the highest resolution.  
 Therefor, in order for us to still make use of their data, we need to provide a way to only show the data in high
-resolution to authorised users.
+resolution to authorised users.  
 The general public should only be able to see the data in low resolution.
 
 ## Examples of user permission on solr data
@@ -14,29 +14,26 @@ https://doc.sitecore.com/xp/en/developers/latest/sitecore-experience-manager/use
 
 ### Existing support (Australia and UK)
 
-The living atlas already has some support for sensitive data.
-During the data processing, a combination of species. data-resources and locations can be marked as sensitive.
-The pipeline will then either generalize or remote the high-resolution data.
+The living atlas already has some support for sensitive data.  
+During the data processing, a combination of species. data-resources and locations can be marked as sensitive.  
+The pipeline will then either generalize or remove the high-resolution data.
 
-The high resolution data is still retained in separate fields on the same occurrence records in the solr db.but it is
-not generally shown.
+The high resolution data is still retained in separate fields on the same occurrence records in the solr db.
 But, it is not generally shown, nor used in any of the queries or facets available to the user.
-
 The sensitive data is only made available when viewing individual occurrences, or when downloading the data as dwc
 archive.
 
 Technically this works, by association certain roles with a _"sensitiveFq"_, e.g.:
-
 ```
 sensitive:"generalised" AND (cl927:"Australian Captial Territory" OR cl927:"Jervis Bay Territory") AND -(dataResourceUid:dr359 OR dataResourceUid:dr571 OR dataResourceUid:dr570")
 ```
 
-When downloading data, this sensitiveFq is used to split the single query into two.
-One containing the sensitive data, and the other one without the non-sensitive data.
+When downloading data, this sensitiveFq is used to split the single query into two.  
+One containing the sensitive data, and the other one without the non-sensitive data.  
 The results are then merged together.
 
-When viewing individual occurrences, the sensitiveFq is used to perform a first query and only if this is empty, a
-second query without the fq is performed to fetch the generalised data.
+When viewing individual occurrences, the sensitiveFq is used to perform a first query and only if this is empty,  
+a second query without the fq is performed to fetch the generalised data.
 
 | Pro                                                                                                   | Con                                                                                                                                                                                                                                                                                                         |
 |-------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -46,10 +43,10 @@ second query without the fq is performed to fetch the generalised data.
 
 ### Separate Solr collections
 
-We could simply have two instances of the solr collection, one containing sensitive data and one containing
-non-sensitive data.  
-The biocache-service with sensitive data would simply require an additional role, which is easy to do with the current
-config.
+We could simply have two instances of the solr collection,  
+one containing sensitive data and one containing non-sensitive data.  
+The biocache-service with sensitive data would simply require an additional role,  
+which is easy to do with the current config.
 
 Data ingestion could run as normal without any changes to ingest all normal data.
 But would duplicate it in a second collection
