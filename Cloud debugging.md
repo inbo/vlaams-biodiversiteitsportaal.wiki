@@ -9,7 +9,7 @@ This means we can open a shell in the running container to see what is going on.
 
 The command needed to start a bash shell in a running ecs-container looks something like this:
 ```commandline
-aws ecs execute-command --cluster inbo-biodiversiteitsportaal-cluster --command '/bin/bash' --interactive --container <name of the container> --task <name of the ecs task>
+aws ecs execute-command --cluster inbo-vbp-cluster --command '/bin/bash' --interactive --container <name of the container> --task <name of the ecs task>
 ```
 
 ## Connecting to the databases (port-forwarding)
