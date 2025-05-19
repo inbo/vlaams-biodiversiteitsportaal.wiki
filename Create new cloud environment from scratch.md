@@ -3,6 +3,9 @@
 - TF apply
 - Create solr collections and aliases:
   - required aliases: biocache, bie, bie-offline
+- Restart some services after having been started succesfully (healthy)
+  - apikey (generates keys)
+  - spatial-services (modifies schema)
 - Update secret values through aws console
   - Look for "xxx" in the TF project to find the secrets that require updating
 - Add taxonomy:
