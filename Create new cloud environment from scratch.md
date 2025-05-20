@@ -14,7 +14,10 @@
   - Switch bie and bie-offline alias
 - Spatial layers:
   - Start init-geoserver task on spatial-service
+    - Make user users can create their own areas in spatial portal (might need to login to geoserver and update layersdb host) 
   - upload layers
+- Update licenses in Image Service
+  - See csv ../config/image-service/licenses.csv
 - Occurrence data:
   - Add dataresources using collectory admin
 - Start pipeline using AWS step-function
