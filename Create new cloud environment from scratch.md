@@ -1,5 +1,6 @@
 
 ## Manual steps required
+- Modify dbCreate option in config/common/common.yml to create initial database (I think?)
 - TF apply
 - Create solr collections and aliases:
   - required aliases: biocache, bie, bie-offline
