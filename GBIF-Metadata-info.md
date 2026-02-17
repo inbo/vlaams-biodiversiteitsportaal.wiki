@@ -1,0 +1,1 @@
+Here we will go through the necessary minimum metadata fields for a GBIF upload (from the VBP/INBO point of view). 
