@@ -7,26 +7,63 @@ This is based on the [inbo/datapublication wiki](https://github.com/inbo/data-pu
 
 
 
-- Title
-Keep it short and descriptive.
-_Example: Bat observations in the Antwerp forts, 2015-2017_
+- Title  
+The title is a human readable name for the dataset, keep it short and descriptive. 
+It always ends with the geographic scope “... (in) Flanders, Belgium”.  
+For occurrence datasets, the title generally starts with the name of the originating database, followed by space hyphen space, so datasets of the same origin appear together (Meetnetten.be - ..., VIS - ..., Waarnemingen.be - ...).    
+_Example:   
+Bat observations in the Antwerp forts, 2015-2017, Flanders, Belgium;   
+Watervogels - Wintering waterbirds in Flanders, Belgium;   
+Checklist of non-native freshwater fishes in Flanders, Belgium_
 
-- Short Name
+
+- Short Name  
 The shortname is used to reference the dataset on the IPT or GitHub = it is part of the URL. It should be lowercase, hyphenated and stable. 
 It cannot be changed once the dataset is created. For occurrence datasets, the shortname generally starts with the name of the originating database, so datasets of the same origin appear together (meetnetten-, vis-, inboveg-, ...). 
 The shortname always ends with the dataset type (-occurrences or -checklist). The use of -events has been discontinued, because datasets might change format (Occurrence Core vs Event Core).  
-_Example_  
-watervogels-Bruges2017-occurrences     = db + occurrences  
-vis-inland-zoetwater-occurrences       = db + subset + occurrences  
-meetnetten-amfibieen-fuiken-occurrences  = db + subset + subset + occurrences  
-alien-fishes-checklist                   = topic + checklist  
+_Example_    
+_watervogels-Bruges2017-occurrences_     (= db + occurrences)    
+_vis-inland-zoetwater-occurrences_       (= db + subset + occurrences)   
+_meetnetten-amfibieen-fuiken-occurrences_  (= db + subset + subset + occurrences)    
+_alien-fishes-checklist_                   (= topic + checklist)    
 
 - Publishing Organization  
-This is set in the IPT when registering the dataset and cannot be changed later. Please ensure you are publishing through the INBO IPT if you wish the publisher to be set at INBO.  
+This is set in the IPT when registering the dataset and cannot be changed later. Please ensure you are publishing through the INBO IPT if you wish the publisher to be set as INBO.  
 
-- Type
+- Type  
 This is set in the IPT when you create a dataset and cannot be changed later.  
-The three types are [Occurrence](https://ipt.gbif.org/manual/en/ipt/latest/occurrence-data), Sampling Event and Checklist.  
+The three types are [Occurrence](https://ipt.gbif.org/manual/en/ipt/latest/occurrence-data), Sampling Event and Checklist.    
+
+- Subtype   
+  
+- Data Language    
+Preferably English (so that the dataset can be as widely used as possible)  
+  
+- Metadata Language    
+Preferably English (so that the dataset can be as widely used as possible)  
+  
+- Data License  
+For INBO staff:  
+Choose Public Domain [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) This follows the [INBO opendatabeleid](https://www.vlaanderen.be/inbo/opendatabeleid/). Please contact the [datastewards](mailto:datasteward@inbo.be) if you need to discuss this.  
+For other parties wanting to publish data via GBIF in order to include it in the data available via the VBP:    
+GBIF only allows data to be published with either a Public Domain [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.en), an Attribution [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) or an Attribution-NonCommercial [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) data use licence. If you cannot publish all of your data under these terms, please contact [support.nature@inbo.be](mailto:support.nature@inbo.be) for further advice and support.  
+More information about data use licences and GBIF can be found [here](https://www.gbif.org/terms).
+
+- Description  
+Here, you can give a brief description of the dataset. 
+Note that this section will be automatically added to PURE under “description”.   
+If the dataset comes from a database (INBO or otherwise), please mention this in the description. Some template texts can be copied and pasted into your description:  
+**INBOVeg dataset**  
+_Nothing obscured_  
+This dataset comes from [INBOVEG](https://www.vlaanderen.be/inbo/en-gb/data-applications/inboveg/), the INBO vegetation record database (also part of the "[Global Index of Vegetation-plot databases](http://www.givd.info/)" and the "[European Vegetation Archive](http://euroveg.org/eva-database)".   
+The GBIF dataset is the same as the data in INBOVeg. The relevant identification code is XXXXX.  
+Issues related to the dataset can be submitted here: https://github.com/inbo/ (or other link/contact point).  
+_Something obscured_  
+This dataset comes from [INBOVEG](https://www.vlaanderen.be/inbo/en-gb/data-applications/inboveg/), the INBO vegetation record database (also part of the "[Global Index of Vegetation-plot databases](http://www.givd.info/)" and the "[European Vegetation Archive](http://euroveg.org/eva-database)".   
+The GBIF dataset contains certain partially redacted locations for the following species: XXXXX. This was done to protect the locations of this/these sensitive species, following the INBO guidelines (link in creation). The relevant identification code is XXX. For the precise locations, please contact XXXXX.   
+Issues related to the dataset can be submitted here: https://github.com/inbo/ (or other link/contact point).    
+
+
 
  ### Contacts  #
 
