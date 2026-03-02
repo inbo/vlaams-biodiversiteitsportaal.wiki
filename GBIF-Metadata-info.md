@@ -51,8 +51,12 @@ More information about data use licences and GBIF can be found [here](https://ww
 
 - Description  
 Here, you can give a brief description of the dataset. 
-Note that this section will be automatically added to PURE under “description”.   
-If the dataset comes from a database (INBO or otherwise), please mention this in the description. Some template texts can be copied and pasted into your description:  
+Note that this section will be automatically added to PURE under “description”.     
+The description should include details of any generalized and/or withheld data - if this is the case, be as detailed as possible; give reasoning and how to access the data, if that is possible.  
+If the dataset comes from a database (INBO or otherwise), please mention this in part 1 of the description. Some template texts can be copied and pasted into your description (see the end of this section).    
+If the publication is of an INBO dataset, you should include the following text regarding the INBO terms of use in the description:  
+"We have released this dataset to the public domain under a Creative Commons Zero waiver. We would appreciate it if you follow the INBO norms for data use (https://www.inbo.be/en/norms-data-use) when using the data. If you have any questions regarding this dataset, don't hesitate to contact us via the contact information provided in the metadata or via [opendata@inbo.be](mailto:opendata@inbo.be)."  
+You can also choose to acknowledge the project and/or funding which produced the dataset.   
 **INBOVeg dataset**  
 _Nothing obscured_  
 This dataset comes from [INBOVEG](https://www.vlaanderen.be/inbo/en-gb/data-applications/inboveg/), the INBO vegetation record database (also part of the "[Global Index of Vegetation-plot databases](http://www.givd.info/)" and the "[European Vegetation Archive](http://euroveg.org/eva-database)".   
