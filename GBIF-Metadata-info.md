@@ -1,1 +1,2 @@
-Here we will go through the necessary minimum metadata fields for a GBIF upload (from the VBP/INBO point of view). 
+In this section, we will go through the necessary minimum metadata fields for a GBIF upload (from the VBP/INBO point of view). 
+This is based on the [inbo/datapublication wiki](https://github.com/inbo/data-publication/wiki). 
