@@ -26,7 +26,7 @@ This is set in the IPT when registering the dataset and cannot be changed later.
 
 - Type
 This is set in the IPT when you create a dataset and cannot be changed later.  
-The three types are [Occurence](https://ipt.gbif.org/manual/en/ipt/latest/occurrence-data), Sampling Event and Checklist.  
+The three types are [Occurrence](https://ipt.gbif.org/manual/en/ipt/latest/occurrence-data), Sampling Event and Checklist.  
 
  ### Contacts  #
 
