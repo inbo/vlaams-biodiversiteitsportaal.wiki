@@ -5,8 +5,6 @@ This is based on the [inbo/datapublication wiki](https://github.com/inbo/data-pu
 
  ###  Basic metadata    #
 
-
-
 - Title  
 The title is a human readable name for the dataset, keep it short and descriptive. 
 It always ends with the geographic scope “... (in) Flanders, Belgium”.  
@@ -15,7 +13,6 @@ _Example:
 Bat observations in the Antwerp forts, 2015-2017, Flanders, Belgium;   
 Watervogels - Wintering waterbirds in Flanders, Belgium;   
 Checklist of non-native freshwater fishes in Flanders, Belgium_
-
 
 - Short Name  
 The shortname is used to reference the dataset on the IPT or GitHub = it is part of the URL. It should be lowercase, hyphenated and stable. 
@@ -32,9 +29,17 @@ This is set in the IPT when registering the dataset and cannot be changed later.
 
 - Type  
 This is set in the IPT when you create a dataset and cannot be changed later.  
-The three types are [Occurrence](https://ipt.gbif.org/manual/en/ipt/latest/occurrence-data), Sampling Event and Checklist.    
+The three types are [Occurrence](https://ipt.gbif.org/manual/en/ipt/latest/occurrence-data), [Sampling Event](https://ipt.gbif.org/manual/en/ipt/latest/sampling-event-data) and [Checklist](https://ipt.gbif.org/manual/en/ipt/latest/checklist-data).  
+**Occurrence** data typically records evidence of the occurrence of a species at a specific place (and usually date). Examples include natural history collection databases, species atlas data, ...  
+Where there is enough information surrounding the sampling events, it is often better to present the data as a sampling event dataset.  
+**Sampling event** data gives detailed information regarding species occurrences in specific locations and times, accompanied by a description of the sampling method/s and/or protocol/s used to obtain the data. They are generally not opportunistic observations. Examples include monitoring data, eDNA surveys, species transects, ...  
+**Checklist** datasets are lists of species falling under one or more categories, such as taxonomic, red list, locally invasive, national park checklists, ...  If there is enough information available, it is often better to present this type of data as an occurrence dataset.      
 
-- Subtype   
+- Subtype  
+If relevant, choose the most applicable subtype from the drop-down menu.  
+"Observation" is generally used for INBO occurrence datasets.  
+"Inventory" is generally used for checklists, "thematic" being for topics such as invasive species.
+   
   
 - Data Language    
 Preferably English (so that the dataset can be as widely used as possible)  
