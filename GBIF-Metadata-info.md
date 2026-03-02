@@ -79,7 +79,19 @@ If you aren’t sure, there is no problem leaving this on “Unknown”.
 - Maintenance Description    
 You can give more details explaining the frequency of/type of maintenance planned, if wished.  
   
- ### Contacts  #
+ ### Contacts  #  
+For all contacts, please give at least a first and last name, email address and ORCID as a personnel identifier.  When giving an organisation, use full names (e.g. Research Institute for Nature and Forest (INBO) ). The address, telephone number or position of contacts is unnecessary (and subject to change in any case).     
+If you want to acknowledge nameless contributors, for example ‘all grass identifiers’, this can be done via the acknowledgements or the description.    
+  
+- Resource Creators  
+Resource creators are all the people who contributed significantly to the dataset. This includes the main researcher, collaborators, significant data collectors and the people publishing the dataset. The order of resource creators translates to the order of the authors in the dataset citation.    
+ 
+- Metadata Providers  
+Metadata providers include those who wrote the dataset metadata. In most cases this includes the main researcher and the people who took care of publishing the dataset.  
+  
+- Associated Parties      
+Preferably leave this empty and add involved people as resource creators instead.   
+
 
  ### Coverage and keywords  #
 
