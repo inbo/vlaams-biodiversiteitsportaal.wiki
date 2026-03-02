@@ -43,9 +43,9 @@ Preferably English (so that the dataset can be as widely used as possible)
 Preferably English (so that the dataset can be as widely used as possible)  
   
 - Data License  
-For INBO staff:  
+**For INBO staff:**  
 Choose Public Domain [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) This follows the [INBO opendatabeleid](https://www.vlaanderen.be/inbo/opendatabeleid/). Please contact the [datastewards](mailto:datasteward@inbo.be) if you need to discuss this.  
-For other parties wanting to publish data via GBIF in order to include it in the data available via the VBP:    
+**For other parties wanting to publish data via GBIF in order to include it in the data available via the VBP:**    
 GBIF only allows data to be published with either a Public Domain [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.en), an Attribution [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) or an Attribution-NonCommercial [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) data use licence. If you cannot publish all of your data under these terms, please contact [support.nature@inbo.be](mailto:support.nature@inbo.be) for further advice and support.  
 More information about data use licences and GBIF can be found [here](https://www.gbif.org/terms).
 
