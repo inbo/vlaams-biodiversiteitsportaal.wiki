@@ -92,7 +92,9 @@ Metadata providers include those who wrote the dataset metadata. In most cases t
 - Associated Parties      
 Preferably leave this empty and add involved people as resource creators instead.   
 
-
+ ### Acknowledgements  #   
+Metadata that acknowledges funders and other key contributors that is not already mentioned elsewhere.  
+  
  ### Coverage and keywords  #
 
  ### Project data  #
