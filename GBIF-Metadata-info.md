@@ -95,7 +95,15 @@ Preferably leave this empty and add involved people as resource creators instead
  ### Acknowledgements  #   
 Metadata that acknowledges funders and other key contributors that is not already mentioned elsewhere.  
   
- ### Coverage and keywords  #
+ ### Coverage and keywords  #  
+- Geographic coverage  
+
+- Taxonomic coverage  
+
+- Temporal coverage  
+
+- Keywords  
+
 
  ### Project data  #
 
