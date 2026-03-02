@@ -63,8 +63,13 @@ This dataset comes from [INBOVEG](https://www.vlaanderen.be/inbo/en-gb/data-appl
 The GBIF dataset contains certain partially redacted locations for the following species: XXXXX. This was done to protect the locations of this/these sensitive species, following the INBO guidelines (link in creation). The relevant identification code is XXX. For the precise locations, please contact XXXXX.   
 Issues related to the dataset can be submitted here: https://github.com/inbo/ (or other link/contact point).    
 
-
-
+- Maintenance: Update frequency   
+If you already have a good idea of how often the dataset will be updated, choose the most appropriate option in the drop-down.  
+If you aren’t sure, there is no problem leaving this on “Unknown”.  
+  
+- Maintenance Description    
+You can give more details explaining the frequency of/type of maintenance planned, if wished.  
+  
  ### Contacts  #
 
  ### Coverage and keywords  #
