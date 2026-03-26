@@ -35,12 +35,12 @@ infraspecificEpithet | Do not use
 [verbatimIdentification](#verbatimIdentification) | Recommended *
 scientificNameAuthorship | Do not use
 [vernacularName](#vernacularName) | Share if available
-[nomenclaturalCode](#nomenclaturalCode) | Do not use
+nomenclaturalCode | Do not use
 taxonomicStatus | Do not use
 nomenclaturalStatus | Do not use
 taxonRemarks | Do not use
 
-* Conditional, see Details section
+`*` Conditional, see Details section
 
 # Details
 
@@ -64,7 +64,7 @@ The scientific name and kingdom can be used as input for a _hash function_. This
 > - `http://species.gbif.org/abies_alba_1753`
 
 ## scientificNameID
-If identified organism occurs in marine or brackish environment, it's relevant to technically facilitate uptake in OBIS by filling in its unique persistent identifier from the World Register of Marine Species (WoRMS) in urn format. For instance, for this occurrence of __Ensis ensis__ (https://www.gbif.org/occurrence/3024789732), its WoRMS urn is filled in (cf. https://www.marinespecies.org/aphia.php?p=taxdetails&id=140733):
+If identified organism occurs in marine or brackish environment, it's relevant to technically facilitate uptake in OBIS by filling in its unique persistent identifier from the World Register of Marine Species (WoRMS) in urn format. For instance, for this occurrence of _Ensis ensis_ (https://www.gbif.org/occurrence/3024789732), its WoRMS urn is filled in (cf. https://www.marinespecies.org/aphia.php?p=taxdetails&id=140733):
 > e.g. urn:lsid:marinespecies.org:taxname:140733
 
 ## scientificName
@@ -102,23 +102,23 @@ Required. The taxonomic rank of the most specific name in the scientificName. Re
 
 ## verbatimTaxonRank
 
-Recommended if identification is a 'species aggregate' indicating some similar looking species, possibly within the same genus, for instance Weasel/Stoat __Mustela nivalis/erminea__ (https://www.gbif.org/occurrence/5921138995)  
+Recommended if identification is a 'species aggregate' indicating some similar looking species, possibly within the same genus, for instance Weasel/Stoat _Mustela nivalis/erminea_ (https://www.gbif.org/occurrence/5921138995)  
 > e.g. species aggregate
 
 ## identificationQualifier
 
-Recommended if identification is a 'species aggregate' indicating some similar looking species, possibly within the same genus, for instance Weasel/Stoat __Mustela nivalis/erminea__ (https://www.gbif.org/occurrence/5921138995)  
+Recommended if identification is a 'species aggregate' indicating some similar looking species, possibly within the same genus, for instance Weasel/Stoat _Mustela nivalis/erminea_ (https://www.gbif.org/occurrence/5921138995)  
 > e.g. species aggregate
 
 ## verbatimIdentification
 
-Recommended if identification is different than the taxon name mentioned in scientificName, especially in case of a 'species aggregate' indicating some similar looking species, possibly within the same genus, for instance Weasel/Stoat __Mustela nivalis/erminea__, if the genus name Mustela is filled in as the scientificName (https://www.gbif.org/occurrence/5921138995)  
+Recommended if identification is different than the taxon name mentioned in scientificName, especially in case of a 'species aggregate' indicating some similar looking species, possibly within the same genus, for instance Weasel/Stoat _Mustela nivalis/erminea_, if the genus name Mustela is filled in as the scientificName (https://www.gbif.org/occurrence/5921138995)  
 > e.g. Mustela nivalis/erminea
 
 ## vernacularName
 
-## nomenclaturalCode
-
+Share if available, preferrably in Dutch (especially for Flemish data) or English, to enhance clarifying the identification for a wider audience.
+> e.g. Wezel/Hermelijn
 
 
 
