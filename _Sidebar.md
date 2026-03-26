@@ -40,4 +40,6 @@
 *   📝 [[Data guidelines for record level terms]]
 *   📅 [[Data guidelines for sampling events]]
 
+*   💡 [[Data guidelines for high resolution dataset]]
+
 ---
