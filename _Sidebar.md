@@ -1,7 +1,3 @@
-# 📖 Documentation Sidebar
-
----
-
 ### 🏠 [[Home]]
 
 ---
