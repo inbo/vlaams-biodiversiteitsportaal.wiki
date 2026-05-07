@@ -16,6 +16,7 @@
 *   🛡️ [[Sensitive data]]
 *   🌍 [[Translations]]
 *   🎨 [[Branding]]
+*  🧑‍🤝‍🧑 [[Plugin tabs]]
 
 ---
 
