@@ -12,6 +12,7 @@ We are currently working on making sure authentication is also supported:
 
 - Occurrences: <https://natuurdata.inbo.be/biocache-service/>
 - Species: <https://natuurdata.inbo.be/bie-index/openapi>
+- Species-lists: <https://natuurdata.inbo.be/species-list/openapi>
 - Namematching Service: <https://namematching.natuurdata.inbo.be/swagger>
 - Datasets: <https://natuurdata.inbo.be/collectory/openapi>
 - Spatial layers: <https://natuurdata.inbo.be/spatial-service/openapi>
