@@ -3,40 +3,45 @@
 ---
 
 ### 🛠️ Infrastructure & Dev
-*   🚀 [[Running locally]]
-*   💻 [[Local data import]]
-*   ⛓️ [[Data pipelines]]
-*   ☁️ [[Create new cloud environment from scratch]]
-*   🔍 [[Cloud debugging]]
+
+- 🚀 [[Running locally]]
+- 💻 [[Local data import]]
+- ⛓️ [[Data pipelines]]
+- ☁️ [[Create new cloud environment from scratch]]
+- 🔍 [[Cloud debugging]]
 
 ---
 
 ### 📂 Data & Content
-*   📜 [[Conservation lists]]
-*   🛡️ [[Sensitive data]]
-*   🌍 [[Translations]]
-*   🎨 [[Branding]]
-*  🧑‍🤝‍🧑 [[Plugin tabs]]
+
+- 📜 [[Conservation lists]]
+- 🛡️ [[Sensitive data]]
+- 🌍 [[Translations]]
+- 🎨 [[Branding]]
+- 🧑‍🤝‍🧑 [[Plugin tabs]]
+- 💻 [[API]]
 
 ---
 
 ### 🏷️ GBIF Metadata Info
-*   📑 [[Basic metadata]]
-*   📞 [[Contacts]]
-*   🗺️ [[Coverage and keywords]]
-*   🏗️ [[Project data]]
-*   🧬 [[Sampling methods]]
-*   📚 [[Citations]]
-*   ➕ [[Additional metadata]]
+
+- 📑 [[Basic metadata]]
+- 📞 [[Contacts]]
+- 🗺️ [[Coverage and keywords]]
+- 🏗️ [[Project data]]
+- 🧬 [[Sampling methods]]
+- 📚 [[Citations]]
+- ➕ [[Additional metadata]]
 
 ---
 
 ### 📋 Data Guidelines
-*   ✅ [[Data guidelines for checklists]]
-*   📍 [[Data guidelines for occurrences]]
-*   📝 [[Data guidelines for record level terms]]
-*   📅 [[Data guidelines for sampling events]]
 
-*   💡 [[Data guidelines for high resolution dataset]]
+- ✅ [[Data guidelines for checklists]]
+- 📍 [[Data guidelines for occurrences]]
+- 📝 [[Data guidelines for record level terms]]
+- 📅 [[Data guidelines for sampling events]]
+
+- 💡 [[Data guidelines for high resolution dataset]]
 
 ---
