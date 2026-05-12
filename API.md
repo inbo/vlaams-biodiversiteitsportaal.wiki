@@ -10,29 +10,13 @@ We are currently working on making sure authentication is also supported:
 
 ## Rest
 
-### Occurrences
-
-<https://natuurdata.inbo.be/biocache-service/>
-
-### Species
-
-<https://natuurdata.inbo.be/bie-index/openapi>
-
-### Namematching Service
-
-<https://namematching.natuurdata.inbo.be/swagger>
-
-### Spatial layers
-
-<https://natuurdata.inbo.be/spatial-service/openapi>
-
-### Alerts
-
-<https://natuurdata.inbo.be/alerts/openapi>
-
-### Data Quality Filter Service
-
-<https://natuurdata.inbo.be/data-quality-filter-service/openapi>
+- Occurrences: <https://natuurdata.inbo.be/biocache-service/>
+- Species: <https://natuurdata.inbo.be/bie-index/openapi>
+- Namematching Service: <https://namematching.natuurdata.inbo.be/swagger>
+- Datasets: <https://natuurdata.inbo.be/collectory/openapi>
+- Spatial layers: <https://natuurdata.inbo.be/spatial-service/openapi>
+- Alerts: <https://natuurdata.inbo.be/alerts/openapi>
+- Data Quality Filter Service: <https://natuurdata.inbo.be/data-quality-filter-service/openapi>
 
 ## Authentication
 
