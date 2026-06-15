@@ -20,6 +20,7 @@
 - 🎨 [[Branding]]
 - 🧑‍🤝‍🧑 [[Plugin tabs]]
 - 💻 [[API]]
+- 🌳 [[Taxonomy]]
 
 ---
 
