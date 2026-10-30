@@ -9,6 +9,7 @@
 - ⛓️ [[Data pipelines]]
 - ☁️ [[Create new cloud environment from scratch]]
 - 🔍 [[Cloud debugging]]
+- 🔐 [[Authentication]]
 
 ---
 
