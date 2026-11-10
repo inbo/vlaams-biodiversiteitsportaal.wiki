@@ -35,3 +35,5 @@ This downloads the latest version and removes all venacular info except for Dutc
 (Needed because otherwise the regions module would show species names in random languages)
 
 The actual namematching logic currently uses [the standard ALA code](https://github.com/AtlasOfLivingAustralia/ala-name-matching).
+
+After switching to a new backbone, check the namematching-service startup logs for species group warnings, see [[Species groups]].

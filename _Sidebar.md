@@ -22,6 +22,7 @@
 - 🧑‍🤝‍🧑 [[Plugin tabs]]
 - 💻 [[API]]
 - 🌳 [[Taxonomy]]
+- 🐾 [[Species groups]]
 
 ---
 
