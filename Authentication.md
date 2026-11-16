@@ -15,7 +15,7 @@ take.
 |---|---|
 | **Keycloak** (realm `vbp`) | OIDC provider. By default **brokers** to an external OIDC IdP (`kc_idp_hint`); holding ctrl while clicking a login button bypasses to the local Keycloak login. |
 | **Branding frontend** | `branding/src/auth/auth.ts` — `oidc-client-ts` `UserManager` for the `vbp-branding` public client. The React component library (`vbp-branding`) ports the same logic via `react-oidc-context`. |
-| **Service worker** | `branding/src/auth/service-worker.ts` — injects `Authorization: Bearer` into same-origin requests to the services, and renews tokens on 401s. |
+| **Service worker** | `src/components/auth/service-worker.ts` in the `vbp-branding` repository, shared through the React-free `@inbo/vbp-branding/auth` export and copied prebuilt to `/service-worker.js` by the branding build — injects `Authorization: Bearer` into same-origin requests to the services, and renews tokens on 401s. |
 | **VBP-AUTH cookie** | A 30-minute cookie on the shared domain — written by the frontend on every token renewal and by the services' OIDC callbacks (`security.cookie.maxAge`). Tells the Grails services "this browser has an authenticated user — bootstrap their session". Its expiry is the freshness signal: existence means a renewal or dance happened within the window. |
 | **Grails services** | ala-auth plugin: page-level auth = server session + OIDC dance (pac4j). ala-ws-security: `ws` endpoints additionally accept JWT bearer tokens. |
 
