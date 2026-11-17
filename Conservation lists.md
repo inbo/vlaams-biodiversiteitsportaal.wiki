@@ -24,7 +24,7 @@ Uitleg van de syntax
 ```
 
 * "defaultSourceField": field in soortenlijst die voor de conservation status staat (zoals bvb nu in Vlinders lijst)
-* "uid": te halen uit https://natuurdata.dev.inbo.be/species-list/ws/speciesList > lijst in kwestie > 'dataResourceUid' attribute
+* "uid": te halen uit https://natuurdata.dev.inbo.be/api/lists/ws/speciesList > lijst in kwestie > 'dataResourceUid' attribute
 * "field": attribute in Solr
 * "sourceField: field in soortenlijst die voor de conservation status staat (zoals bvb 'threatStatus' nu in Vlinders lijst)
 * "term": ik zou zeggen gelijk aan 'sourceField' zetten, wordt nu niet gebruikt
